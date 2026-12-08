@@ -149,5 +149,6 @@ The major challenge faced during data integration was that the different dataset
 
 U.S. Census Bureau. (2024). 2023 American Community Survey 5-year estimates, Detailed Table B17001: Poverty status in the past 12 months by sex by age. https://data.census.gov/table/ACSDT5Y2023.B17001 
 U.S. Census Bureau. (2024). American Community Survey multiyear accuracy of the data (2019–2023). https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2023.pdf 
+City of Chicago. (n.d.). Crimes by date. Chicago Data Portal. https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data
 
 ### Supporting Metadata and Documentation
