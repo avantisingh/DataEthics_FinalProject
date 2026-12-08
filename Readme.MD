@@ -63,6 +63,10 @@ The data quality of the crime dataset will be analyzed on the basis of accuracy,
 
 ### Data Cleaning
 
+The Chicago Energy Benchmarking dataset was cleaned to prepare the building-level energy records for aggregation by community area. First, the dataset was filtered to include reporting years 2019-2023, establishing a consistent timeframe for the analysis. Records were then evaluated based on their reporting status and the availability of Site EUI. Only records with reporting status of “Submitted” or “Submitted Data” were retained because these categories provided the energy-use information needed for the analysis. Records with missing Site EUI values were also excluded.
+
+Next, the Site EUI variabile was converted from its original text format into a numeric format so that energy-use values could be used in calculations. Commas were removed from the value before conversion, and entries that could not be converted to numeric value were treated as missing. Records without a valid Community Area designation or numeric Site EUI value were removed because they could not be reliably included in the community-level analysis. Finally, the remaining records were grouped by Community Area, and the mean Site EUI was calculated for each area. These average values were then joined with the Chicago community-area geographic boundaries to support mapping and integration with other project datasets.
+
 #### Energy
 
 #### Community
