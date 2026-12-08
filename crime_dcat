@@ -1,4 +1,34 @@
 {
+  "@type": "dcat:Dataset",
+  "title": "Chicago Energy Benchmarking",
+  "identifier": "https://data.cityofchicago.org/d/xq83-jr8c",
+  "contactPoint": "Jonathan Levy",
+  "description": "Building energy benchmarking data collected under the Chicago Building Energy Use Benchmarking Ordinance.",
+  "keyword": [
+    "buildings",
+    "energy",
+    "sustainability",
+    "benchmarks",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+  ],
+  "license": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+  "publisher": "City of Chicago",
+  "modified": "2025-02-05",
+  "frequency": "Annual",
+  "format": "CSV",
+  "geographic_coverage": "Chicago, Illinois",
+  "temporal_coverage": "2014-2023"
+}
+{
  "@type": "dcat:Dataset",
   "title": "Crimes by date",
   "identifier": "https://data.cityofchicago.org/d/ata4-bx2a",
