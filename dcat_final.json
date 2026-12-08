@@ -1,0 +1,75 @@
+
+[
+  {
+    "@type": "dcat:Dataset",
+    "title": "Chicago Energy Benchmarking",
+    "identifier": "https://data.cityofchicago.org/d/xq83-jr8c",
+    "contactPoint": {
+      "fn": "Jonathan Levy"
+    },
+    "description": "Building energy benchmarking data collected under the Chicago Building Energy Use Benchmarking Ordinance.",
+    "keyword": [
+      "buildings",
+      "energy",
+      "sustainability",
+      "benchmarks",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "license": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "City of Chicago"
+    },
+    "modified": "2025-02-05",
+    "accrualPeriodicity": "Annual",
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "mediaType": "text/csv"
+      }
+    ],
+    "spatial": "Chicago, Illinois",
+    "temporal": "2014-2023"
+  },
+  {
+    "@type": "dcat:Dataset",
+    "title": "Crimes by date",
+    "identifier": "https://data.cityofchicago.org/d/ata4-bx2a",
+    "contactPoint": {
+      "fn": "Chicago Police Department – Data Fulfillment and Analysis Division (DFA@ChicagoPolice.org)"
+    },
+    "description": "Reported crime records in Chicago, including incident dates, crime classifications, descriptions, and geographic information.",
+    "keyword": [
+      "crime",
+      "public safety",
+      "police",
+      "crime incidents",
+      "community areas",
+      "Chicago"
+    ],
+    "license": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "publisher": {
+      "@type": "org:Organization",
+      "name": "City of Chicago"
+    },
+    "modified": "2026-12-06",
+    "accrualPeriodicity": "Daily (underlying crime dataset)",
+    "distribution": [
+      {
+        "@type": "dcat:Distribution",
+        "mediaType": "text/csv"
+      }
+    ],
+    "spatial": "Chicago, Illinois",
+    "temporal": "2001-present"
+  }
+]
