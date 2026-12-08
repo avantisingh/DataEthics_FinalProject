@@ -77,6 +77,8 @@ In order to improve our data quality, the crime dataset has been cleaned for thi
 
 ### Challenges
 
+One of the challenges faced with the crime dataset was the size of the data. It was extremely large. Some functions, such as loading the dataframe, were taking too long to run. In order to shorten the dataset, a specific timeframe of 2019 to 2023 was used. Crime density was calculated rather than using raw crime counts to account for differences in the geographic sizes of community areas. This helped make more meaningful comparisons across Chicago neighborhoods and better integrate the crime data with our other datasets. Another challenge encountered during cleaning the crime dataset was the presence of missing Community Area values and records with unassigned geographic information. Since this project requires comparing crime data with neighborhood-level energy performance and socioeconomic datasets, geographic consistency is important. 136 rows of Community Area were missing which we have dropped. Lastly, Community Area 0 was associated with 1,414 reported crimes, despite Chicago having no officially designated Community Area 0. These records represent crimes with unknown or unassigned geographic locations. Since the research focuses on comparing crime rates across Chicago neighborhoods, these records cannot be reliably associated with a specific community area. Therefore, all rows with Community Area 0 were excluded from our neighborhood-level analysis to ensure geographic consistency and meaningful comparisons across community areas.
+
 ### How to Reproduce
 
 ### References
