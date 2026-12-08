@@ -71,5 +71,47 @@
     ],
     "spatial": "Chicago, Illinois",
     "temporal": "2001-present"
-  }
+  },
 ]
+{
+  "@type": "dcat:Dataset",
+  "title": "ACS 2019-2023 5-Year Poverty Estimates (Table B17001)",
+  "identifier": "https://data.census.gov/table/ACSDT5Y2023.B17001",
+  "contactPoint": {
+    "fn": "U.S. Census Bureau, American Community Survey"
+  },
+  "description": "The 2019-2023 American Community Survey 5-Year Estimates Detailed Table B17001, Poverty Status in the Past 12 Months by Sex by Age.",
+  "keyword": [
+    "American Community Survey",
+    "ACS",
+    "poverty",
+    "B17001",
+    "census tracts",
+    "Cook County",
+    "Chicago",
+    "2019-2023"
+  ],
+  "license": "https://www.census.gov/about/policies/citation.html",
+  "publisher": {
+    "@type": "org:Organization",
+    "name": "U.S. Census Bureau"
+  },
+  "modified": "2024-12-12",
+  "accrualPeriodicity": "Annual",
+  "distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "title": "ACS 2023 B17001 source table",
+      "mediaType": "text/csv",
+      "accessURL": "https://data.census.gov/table/ACSDT5Y2023.B17001"
+    },
+    {
+      "@type": "dcat:Distribution",
+      "title": "Cleaned ACS poverty tract data",
+      "mediaType": "text/csv",
+      "downloadURL": "https://raw.githubusercontent.com/avantisingh/DataEthics_FinalProject/main/Geo_Final_Plots/poverty_tracts_clean.csv"
+    }
+  ],
+  "spatial": "Cook County, Illinois, census tracts; used in the project's Chicago community-area analysis",
+  "temporal": "2019-2023"
+}
