@@ -21,6 +21,18 @@ Overall, the analysis identified a weak positive relationship between poverty ra
 
 ##### Energy
 
+The Chicago Energy Benchmarking dataset was obtained from the City of Chicago Data Portal. {LINK} It is maintained by the City of Chicago Sustainability Program and contains publicly available energy benchmarking information for properties covered by Chicago's Building Energy Use Benchmarking Ordinance.
+
+The dataset provides information about the energy performance of properties throughout Chicago. It includes energy consumption measurements, property characteristics, and greenhouse gas emissions information. For this project, Site Energy Use Intensity (Site EUI) was selected as the primary energy metric. Site EUI measures the amount of energy consumed by a property relative to its floor area and is reported in thousands of British thermal units per square foot (kBtu/sq ft). This measurement allows energy consumption to be compared across properties of different sizes.
+
+The original dataset was downloaded from the City of Chicago Data Portal in CSV format using the portal's export functionality and loaded into Python using the pandas library. The original export contained 28,329 records and 30 variables. A separate CSV file was then filtered to include reporting years 2019-2023 for the project analysis. The filtered dataset used in the latest analysis notebook contains 12,870 records and 30 variables.
+
+The dataset covers properties located throughout Chicago, Illinois. Geographic information includes property addresses, ZIP codes, community area designations, and latitude and longitude coordinates. However, the dataset does not represent every building in Chicago as it focuses on properties covered by the city's energy benchmarking ordinance.
+
+Several variables were particularly relevant to this project. The “Data Year” variable identifies the reporting year, while “Community Area” provides the geographic identifier used to connect energy records to Chicago's 77 community areas. The “Site EUI (kBtu/sq ft)” variable was used to measure building energy performance. Additional property information, including “ID”, “Primary Property Type”, and “Gross Floor Area - Buildings (sq ft)”, provides context about the individual properties represented in the dataset. For the analysis, Site EUI values were converted to numeric format, records with missing community area or Site EUI values were excluded, and the remaining observations were grouped by community area to calculate average Site EUI.
+
+The dataset is publicly accessible through the City of Chicago Data Portal and can be downloaded without a special application or institutional account. It was obtained directly from the portal as a CSV file and stored locally for analysis. Although the dataset is publicly available, the portal lists its licensing information as "See Terms of Use" rather than assigning a specific open-data license. Users accessing, reproducing, or redistributing the data should follow the City of Chicago's published Terms of Use.
+
 ##### Community
 
 ##### Crime
@@ -30,6 +42,16 @@ Overall, the analysis identified a weak positive relationship between poverty ra
 ### Data Quality
 
 #### Energy
+
+The Chicago Energy Benchmarking dataset has several data quality challenges related to completeness, accuracy, timeliness, and consistency. The original dataset contained property-level energy information across multiple reporting years. To establish a consistent timeframe for analysis, records were first filtered to include years 2019 through 2023, resulting in 17,621 records.
+
+Completeness was a significant concern, especially for the primary variable, Site Energy Use Intensity (Site EUI). The initial missing-value assessment found that 26.94% of records lacked Site EUI values. Missingness was strongly associated with reporting status: approximately 98% of records marked “Submitted” and 97% marked “Submitted Data” contained Site EUI values, while nearly all records marked “Not Submitted” or “Exempt” lacked this information. To address this issue, the analysis kept only records with “Submitted” or "Submitted Data” statuses and removed records with missing Site EUI. This reduced the dataset from 17,621 records to 12,870 records.
+
+Accuracy was assessed by examining the format and distribution of Site EUI values. The variable was initially stored as text and therefore needed to be converted to a numeric format. This conversion resulted in 22 additional missing values, which were excluded from subsequent analysis. The remaining values ranged from 0.1 to 965.7 kBtu per square foot, indicating substantial variation in reported building energy intensity. However, because the dataset relies on submitted benchmarking information, individual property measurements could not be independently verified.
+
+Timeliness was addressed by limiting the analysis to reporting years 2019 through 2023 to match up with ACS values as well. This provided a consistent five-year period for examining energy-use patterns.
+
+Consistency was another challenge, particularly with community-area names. The original dataset contained variations in capitalization and formatting which could cause the same community area to appear as separate categories during aggregation. These naming inconsistencies were standardized during the integration process to support accurate grouping and comparison across community areas.
 
 #### Community
 
