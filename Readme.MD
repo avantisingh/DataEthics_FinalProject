@@ -131,7 +131,7 @@ The major challenge faced during data integration was that the different dataset
 
 ### How to Reproduce
 
-This project uses a Python-based workflow to automate data validation, cleaning, processing, and geospatial analysis. The workflow is organized into individual scripts that execute the project's Jupyter notebooks in sequence, allowing the full analysis to be reproduced with a single command. To do this, the main project directory that is a combination of all the work is `chicago_project`
+This project uses a Python-based workflow to automate data validation, cleaning, processing, and geospatial analysis. The workflow is organized into individual scripts that execute the project's Jupyter notebooks in sequence, allowing the full analysis to be reproduced with a single command. To do this, the main project directory is `chicago_project`.
 
 1. Download the Repository
 
@@ -143,17 +143,15 @@ Python is required to run the workflow. The project's dependencies are provided 
 
 `pip install -r requirements.txt`
 
-The workflow uses Python libraries including pandas, Numpy, GeoPandas, Matplotlib, Seaborn, and Jupyter nbconvert.
+The workflow uses Python libraries including pandas, NumPy, GeoPandas, Matplotlib, Seaborn, and Jupyter nbconvert.
 
 3. Obtain the Required Datasets
 
 Before running the workflow, ensure that the required input datasets are available in their corresponding directories:
 * Chicago Energy Benchmarking: Place `chicago_energy_raw.csv` in data/raw/.
 * ACS 2023: Place `ACSDT5Y2023.B17001-Data.csv` in `data/raw/acs_2023/`.
-* Community Area Boundaries: Place `community_area.geojson` in data/boundaries/`.
-* Chicago Crime Data: Download `crime.csv using the Box link provided in this repository. Place the downloaded file in data/raw/.
-
-Both raw and cleaned crime datasets are large and therefore linked separately though Box rather than stored directly in GitHub repository.
+* Community Area Boundaries: Download the [Chicago Community Areas GeoJSON](https://services.arcgis.com/F7DSX1DSNSiWmOqh/ArcGIS/rest/services/Chicago_Community_Areas/FeatureServer/71/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson) and save it as `community_area.geojson` in `data/boundaries/`.
+* Chicago Crime Data: Download the raw [`crime.csv`](https://uofi.app.box.com/s/rtl85w6ni3hawo65pkbn0sh2t8czjk24) file from Box and place it in `data/raw/`. The cleaned [`crime_cleaned.csv`](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) file is also available on Box, but it is generated automatically when the workflow runs successfully and is not required as an input.
 
 4. Run the Full Workflow
 
@@ -181,7 +179,7 @@ After successful execution, the workflow generates the following outputs:
 
 A successful run concludes with the message `Workflow completed`.
 
-6. The workflow processes the datasets using the same cleaning, aggregation, and geospatial integration procedures described throughout this project. The Chicago energy benchmarking dataset is included in the GitHub repository. The Chicago crime dataset is hosted separately through Box because of its large file size. Because the crime dataset is updated regularly, downloading it at a later date may produce a different version of the raw data."
+6. The workflow processes the datasets using the same cleaning, aggregation, and geospatial integration procedures described throughout this project. The Chicago energy benchmarking dataset is included in the GitHub repository. The Chicago crime dataset is hosted separately through Box because of its large file size. Because the crime dataset is updated regularly, downloading it at a later date may produce a different version of the raw data.
 
 All generated processed datasets, maps, figures, and tables can be recreated by obtaining the required input data, installing the dependencies, and running the main workflow script.
 
@@ -205,7 +203,7 @@ The following sections document how the individual datasets were originally obta
 2. The 2023 ACS 5-Year Estimates Detailed Tables were selected for Cook County, Illinois, including the census tract-level records used in the project.
 3. The dataset was downloaded as a ZIP file containing the data CSV, column metadata, and table notes.
 4. The extracted `ACSDT5Y2023.B17001-Data.csv` file was placed in `data/raw/acs_2023/`. The original ZIP file, containing the raw data and metadata, is also included in the GitHub repository under the name `ACS data file`.
-5. The `acs_cleaning.ipynb` notebook was developed to clean the ACS poverty estimates and generate poverty_tracts_clean.csv and poverty_missing_values.csv in `data/processed/acs_2023/`.
+5. The `acs_cleaning.ipynb` notebook was developed to clean the ACS poverty estimates and generate `poverty_tracts_clean.csv` and `poverty_missing_values.csv` in `data/processed/acs_2023/`.
 6. For geographic integration, the project retrieves 2024 Illinois census tract boundaries, filters for Cook County (`COUNTYFP == "031"`), joins the ACS data using GEOID, and assigns census tracts to Chicago community areas using representative points.
 
 ##### Crime 
@@ -221,7 +219,7 @@ The following sections document how the individual datasets were originally obta
 
 ##### Integration and Analysis
 
-1. Community Area Boundaries: Chicago's community area boundaries were obtained from the [City of Chicago Data Portal](https://data.cityofchicago.org/resource/igwz-8jzy.geojson) in GeoJSON format. The data was loaded using GeoPandas, column names were converted to lowercase, and community area names were standardized by converting them to uppercase and removing unnecessary spaces. These boundaries served as the geographic foundation for integrating the three datasets.
+1. Community Area Boundaries: Download the Chicago community-area boundaries from the [Chicago Community Areas ArcGIS Feature Service](https://services.arcgis.com/F7DSX1DSNSiWmOqh/ArcGIS/rest/services/Chicago_Community_Areas/FeatureServer/71/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson). Save the file as `community_area.geojson` in `data/boundaries/`. The data was loaded using GeoPandas, column names were converted to lowercase, and community area names were standardized by converting them to uppercase and removing unnecessary spaces. These boundaries served as the geographic foundation for integrating the three datasets.
 
 2. Crime Data Integration and Density Mapping:
    - The cleaned crime dataset, `crime_cleaned.csv`, was imported using Pandas.
