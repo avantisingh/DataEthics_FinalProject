@@ -200,6 +200,7 @@ Before running the workflow, ensure that the required input datasets are availab
 * Community Area Boundaries: Download the [Chicago Community Areas GeoJSON](https://services.arcgis.com/F7DSX1DSNSiWmOqh/ArcGIS/rest/services/Chicago_Community_Areas/FeatureServer/71/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson) and save it as `community_area.geojson` in `data/boundaries/`.
 * Chicago Crime Data: Download the raw [`crime.csv`](https://uofi.app.box.com/s/rtl85w6ni3hawo65pkbn0sh2t8czjk24) file from Box and place it in `data/raw/`. The cleaned [`crime_cleaned.csv`](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) file is also available on Box, but it is generated automatically when the workflow runs successfully and is not required as an input.
 
+**Data Integrity Verification:** The project uses SHA-256 checksums to verify the integrity of the required raw input datasets. The expected checksums are stored in data/checksums.sha256. During workflow execution, reproducibility/scripts/verify_checksums.py calculates the checksums of the local input files and compares them against the saved values. All required datasets must be downloaded and placed in their documented directories before verification can run. The checksum manifest contains file hashes only, not the datasets themselves.
 4. Run the Full Workflow
 
 Once the required datasets are in place and the dependencies are installed, execute the following command from the main project directory:
@@ -208,10 +209,11 @@ Once the required datasets are in place and the dependencies are installed, exec
 
 The main workflow script executes in the following order:
 1. Check Raw Data: Runs `acquire_data.py` to verify all required input files are present. If a required file is missing, the workflow stops and identifies the missing file.
-2. Process Energy Data: Executes `energy_exploration.ipynb` to clean and aggregate building energy benchmarking records by community area.
-3. Process ACS Data: Executes `acs_cleaning.ipynb` to clean the 2023 ACS poverty estimates and generate tract-level poverty data.
-4. Process Crime Data: Executes `crime_cleaning.ipynb` to clean the crime records, filter the selected analysis period (2019–2023), and generate the cleaned crime dataset.
-5. Run Geospatial Analysis: Executes `Geodata.ipynb` to integrate the processed datasets, conduct spatial analysis, generate maps and figures, and export the final combined dataset and regression results.
+2. Verify Data Integrity: Runs `verify_checksums.py` to compare the SHA-256 checksums of the raw input datasets against the saved values in `data/checksums.sha256`. If a file does not match its expected checksum, the workflow stops.
+3. Process Energy Data: Executes `energy_exploration.ipynb` to clean and aggregate building energy benchmarking records by community area.
+4. Process ACS Data: Executes `acs_cleaning.ipynb` to clean the 2023 ACS poverty estimates and generate tract-level poverty data.
+5. Process Crime Data: Executes `crime_cleaning.ipynb` to clean the crime records, filter the selected analysis period (2019–2023), and generate the cleaned crime dataset.
+6. Run Geospatial Analysis: Executes `Geodata.ipynb` to integrate the processed datasets, conduct spatial analysis, generate maps and figures, and export the final combined dataset and regression results.
 
 Each notebook is executed through its corresponding Python script in `reproducibility/scripts/`. The executed notebooks are saved separately from the original notebooks so that the original analysis files remain unchanged.
 
@@ -226,7 +228,7 @@ After successful execution, the workflow generates the following outputs:
 
 A successful run concludes with the message `Workflow completed`.
 
-6. The workflow processes the datasets using the same cleaning, aggregation, and geospatial integration procedures described throughout this project. The Chicago energy benchmarking dataset is included in the GitHub repository. The Chicago crime dataset is hosted separately through Box because of its large file size. Because the crime dataset is updated regularly, downloading it at a later date may produce a different version of the raw data.
+6. The workflow processes the datasets using the same cleaning, aggregation, and geospatial integration procedures described throughout this project. The Chicago energy benchmarking dataset is included in the GitHub repository. The Chicago crime dataset is hosted separately through Box because of its large file size. The SHA-256 checksum manifest corresponds to the specific raw dataset versions used in this project. Since the original datasets are regularly updated, users must obtain the same version used to generate the checksum manifest for verification to pass.
 
 All generated processed datasets, maps, figures, and tables can be recreated by obtaining the required input data, installing the dependencies, and running the main workflow script.
 
