@@ -201,6 +201,7 @@ Before running the workflow, ensure that the required input datasets are availab
 * Chicago Crime Data: Download the raw [`crime.csv`](https://uofi.app.box.com/s/rtl85w6ni3hawo65pkbn0sh2t8czjk24) file from Box and place it in `data/raw/`. The cleaned [`crime_cleaned.csv`](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) file is also available on Box, but it is generated automatically when the workflow runs successfully and is not required as an input.
 
 **Data Integrity Verification:** The project uses SHA-256 checksums to verify the integrity of the required raw input datasets. The expected checksums are stored in data/checksums.sha256. During workflow execution, reproducibility/scripts/verify_checksums.py calculates the checksums of the local input files and compares them against the saved values. All required datasets must be downloaded and placed in their documented directories before verification can run. The checksum manifest contains file hashes only, not the datasets themselves.
+
 4. Run the Full Workflow
 
 Once the required datasets are in place and the dependencies are installed, execute the following command from the main project directory:
