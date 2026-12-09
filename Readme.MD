@@ -264,11 +264,19 @@ The following sections document how the individual datasets were originally obta
 
 ### References
 
-U.S. Census Bureau. (2024). 2023 American Community Survey 5-year estimates, Detailed Table B17001: Poverty status in the past 12 months by sex by age. https://data.census.gov/table/ACSDT5Y2023.B17001 
+City of Chicago. (n.d.). *Chicago Community Areas* [ArcGIS Feature Service]. https://services.arcgis.com/F7DSX1DSNSiWmOqh/ArcGIS/rest/services/Chicago_Community_Areas/FeatureServer/71
 
-U.S. Census Bureau. (2024). American Community Survey multiyear accuracy of the data (2019–2023). https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2023.pdf 
-City of Chicago. (n.d.). 
+City of Chicago. (n.d.). *Chicago Energy Benchmarking*. Chicago Data Portal. https://data.cityofchicago.org/Environment-Sustainable-Development/Chicago-Energy-Benchmarking/xq83-jr8c
 
-Crimes by date. Chicago Data Portal. https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data
+City of Chicago. (n.d.). *Crimes by date*. Chicago Data Portal. https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data
+
+U.S. Census Bureau. (2024). *2023 American Community Survey 5-year estimates, Detailed Table B17001: Poverty status in the past 12 months by sex by age*. https://data.census.gov/table/ACSDT5Y2023.B17001
+
+U.S. Census Bureau. (2024). *American Community Survey multiyear accuracy of the data (2019–2023)*. https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2023.pdf
 
 ### Supporting Metadata and Documentation
+
+- `README.md`: Project overview, data sources, directory structure, and reproduction instructions.
+- `requirements.txt`: Python dependencies and package versions required to run the project.
+- `dcat_final.json`: Dataset metadata describing the project's data resources.
+- `reproducibility/`: Scripts for acquiring data and executing the analysis workflow.
