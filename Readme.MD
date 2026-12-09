@@ -53,9 +53,9 @@ The crime, energy consumption, and poverty datasets were combined to analyze the
 
 #### Data Sources and Usage Terms
 
-This project uses publicly available datasets from the City of Chicago and the U.S. Census Bureau. The Chicago Energy Benchmarking and crime datasets are provided through the City of Chicago Data Portal and are subject to the applicable City of Chicago Terms of Use. Community area boundary data are sourced from the City of Chicago's ArcGIS Feature Service. Poverty estimates are sourced from the U.S. Census Bureau's American Community Survey.
+The original code and documentation developed for this project are licensed under the MIT License. This license applies only to the project's original materials and does not extend to third-party datasets.
 
-The original sources are credited in the References section. The project does not assign a separate open-source license to its original code or documentation. Third-party datasets remain subject to their respective source terms and conditions.
+The Chicago Energy Benchmarking, Crimes – 2001 to Present, Chicago community area boundaries, and American Community Survey datasets remain subject to their respective source terms and usage policies. Please refer to the original data sources listed in the References section for additional information.
 
 ### Data Quality
 
