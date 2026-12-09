@@ -35,10 +35,10 @@ The dataset is publicly accessible through the City of Chicago Data Portal and c
 
 ##### Community
 
-The community dataset is the U.S.Census Bureau’s 2023 American Community Survey (ACS) 5-year Detailed Table B17001, “Poverty Status in the Past 12 Months by Sexy by Age”. 
+The community dataset is the U.S.Census Bureau’s 2023 American Community Survey (ACS) 5-year Detailed Table B17001, “Poverty Status in the Past 12 Months by Sex by Age”. 
 It reports estimates of the population below and at or above the poverty level, with further breakdowns by sex and age. The 5-year estimates combine survey responses collected from 2019 through 2023, so they provide small-area estimates over a multiyear period rather than just a snapshot from one year. 
 
-The raw table consists of geographic identifiers and names, estimates, and even margins of error for the table’s categories. The project’s cleaned file, “poverty_tracts_cleans.csv”, is intended to supply tract-level community information that can be joined with the project’s energy and crime data. The ACS data provides socioeconomic context; for instance, poverty might be related to both energy use and crime, so this can help the team to evaluate whether observed patterns continue to persist when community conditions are taken into consideration. It does not directly measure energy consumption or crime. 
+The raw table consists of geographic identifiers and names, estimates, and even margins of error for the table’s categories. The project’s cleaned file, “poverty_tracts_clean.csv”, is intended to supply tract-level community information that can be joined with the project’s energy and crime data. The ACS data provides socioeconomic context; for instance, poverty might be related to both energy use and crime, so this can help the team to evaluate whether observed patterns continue to persist when community conditions are taken into consideration. It does not directly measure energy consumption or crime. 
 
 The ACS table is available through data.census.gov. The team selected Chicago, Illinois, and downloaded the table as a ZIP file that contains data CSV, a column-metadata CSV, and a table-notes text file. The downloaded source file is stored under data/raw/acs_2023/; the cleaned output is stored under data/processed/acs_2023/poverty_tracts_clean.csv. The repository also contains poverty_missing_values.csv, which contains all the missing values after the cleaning process. 
 
