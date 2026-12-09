@@ -132,6 +132,11 @@ The following maps illustrate the geographic distribution of energy consumption,
 
 *This map displays poverty rates across Chicago community areas using American Community Survey estimates.*
 
+**Figure 4. Correlation Map between Crime Density, Poverty Rates and Average Energy Use 
+
+![Correlation map between crime density, poverty rates and average energy use](results/figures/correlation_heatmap.png)
+
+*This map displays the correlation coefficients between all three cases 
 
 ### Future Work
 Based on the results obtained from this project, no strong correlation was observed between poverty rates, crime density, and energy intensity across the different community areas in Chicago. As surprising as these results were, a question for future research would be whether similar relationships exist in other cities or if the results differ depending on the geographic location. Expanding this analysis to other major cities within the United States, such as New York, Los Angeles, and Houston, could help determine whether the results obtained are specific to Chicago or whether similar patterns exist across the country. This analysis could also be expanded internationally to determine how differences in economic conditions, infrastructure, government policies, and geographic locations affect the relationships between these three variables. Additionally, it would be interesting to specifically analyze cities with some of the highest crime rates, poverty rates, and energy consumption levels to determine whether stronger correlations exist in areas where these variables are more prominent.
