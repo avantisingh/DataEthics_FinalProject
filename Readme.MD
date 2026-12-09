@@ -131,24 +131,146 @@ The major challenge faced during data integration was that the different dataset
 
 ### How to Reproduce
 
-#### Energy 
+This project uses a Python-based workflow to automate data validation, cleaning, processing, and geospatial analysis. The workflow is organized into individual scripts that execute the project's Jupyter notebooks in sequence, allowing the full analysis to be reproduced with a single command. To do this, the main project directory that is a combination of all the work is `chicago_project`
 
-#### Community 
-1. Open the 2023 ACS 5-Year B17001 table on data.census.gov. (https://data.census.gov/table/ACSDT5Y2023.B17001) 
-2. Select 2023: ACS 5-Year Estimates Detailed Tables and the Cook County, Illinois, census tracts used by your project. Confirm the download includes tract-level records; a county summary row alone is not enough.
-3. Choose Download --> ZIP --> Download Data. The ZIP should include the data CSV, column metadata, and table notes.
-4. Extract the ZIP. Copy ACSDT5Y2023.B17001-Data.csv into data/raw/acs_2023/ without renaming it. Keep the metadata and notes files alongside it if possible.
-5. Open the project’s top-level folder in VS Code. Run acs_cleaning.ipynb from the project root. It should create:- data/processed/acs_2023/poverty_tracts_clean.csv - data/processed/acs_2023/poverty_missing_values.csv
-6. To reproduce the geographic integration in Geodata.ipynb, make sure that notebook can find poverty_tracts_clean.csv. Its current code reads the filename directly, so either place a copy in the notebook’s working folder or change the code to read ../data/processed/acs_2023/poverty_tracts_clean.csv.
-7. Run the geodata cells. They retrieve the 2024 Illinois tract boundaries, filter for Cook County (COUNTYFP == "031"), join the ACS data using GEOID, retrieve Chicago community-area boundaries, and assign each tract to an area using its representative point.
-8. In the end, the complete ZIP file containing raw data and metadata of the ACS dataset which was uploaded on GitHub was renamed to "ACS data file". 
+1. Download the Repository
 
-#### Crime 
+Clone or download the project repository from GitHub. Open a terminal in the main project directory.
+
+2. Set up Python Environment
+
+Python is required to run the workflow. The project's dependencies are provided in `requirements.txt`. Run using: 
+
+`pip install -r requirements.txt`
+
+The workflow uses Python libaries including pands, Numpy, GeoPandas, Matplotlib, Seaborn, and Jupyter nbconvert.
+
+3. Obtain the Required Datasets
+
+Before running the workflow, ensure that the required input datasets are available in their corresponding directories:
+* Chicago Energy Benchmarking: Place `chicago_energy_raw.csv` in data/raw/.
+* ACS 2023: Place `ACSDT5Y2023.B17001-Data.csv` in `data/raw/acs_2023/.
+* Community Area Boundaries: Place `community_area.geojson` in data/boundaries/.
+* Chicago Crime Data: Download `crime.csv using the Box link provided in this repository. Place the downloaded file in data/raw/.
+
+Both raw and clean crime datasets are large and therefore linked separately though Box rather than stored directly in GitHub repository.
+
+4. Run the Full Workflow
+
+Once the required datasets are in place and the dependencies are installed, execute the following command from the main project directory:
+
+`python reproducibility/run_all.py`
+
+The main workflow script executes in the following order:
+1. Check Raw Data: Runs `acquire_data.py` to verify all required input files are present. If a required file is missing, the workflow stops and identifies the missing file.
+2. Process Energy Data: Executes `energy_exploration.ipynb` to clean and aggregate building energy benchmarking records by community area.
+3. Process ACS Data: Executes `acs_cleaning.ipynb` to clean the 2023 ACS poverty estimates and generate tract-level poverty data.
+4. Process Crime Data: Executes `crime_cleaning.ipynb` to clean the crime records, filter the selected analysis period (2019–2023), and generate the cleaned crime dataset.
+5. Run Geospatial Analysis: Executes `Geodata.ipynb` to integrate the processed datasets, conduct spatial analysis, generate maps and figures, and export the final combined dataset and regression results.
+
+Each notebook is executed through its corresponding Python script in `reproducibility/scripts/`. The executed notebooks are saved separately from the original notebooks so that the original analysis files remain unchanged.
+
+5. Workflow Outputs
+
+After successful execution, the workflow generates the following outputs:
+* Processed Data (`data/processed/`): Cleaned energy, ACS, and crime datasets, along with the integrated community-area dataset.
+* Maps (`results/maps/`): Crime density, energy use intensity, and poverty rate maps.
+* Figures (`results/figures/`): Correlation heatmap and scatterplots examining relationships among the three primary variables.
+* Tables (`results/tables/`): Regression summary containing the results of the pairwise linear regression analyses.
+* Executed Notebooks (`notebooks/`): Executed copies of the original notebooks documenting the completed workflow.
+
+A successful run concludes with the message `Workflow completed`.
+
+6. The workflow processes the datasets using the same cleaning, aggregation, and geospatial integration procedures described throughout this project. The Chicago energy benchmarking dataset is included in the GitHub repository. The Chicago crime dataset is hosted separately through Box because of its large file size. Because the crime dataset is updated regularly, downloading it at a later date may produce a different version of the raw data."
+
+All generated processed datasets, maps, figures, and tables can be recreated by obtaining the required input data, installing the dependencies, and running the main workflow script.
+
+#### Data Acquisition and Processing
+
+The following sections document how the individual datasets were originally obtained, explored, cleaned, and prepared for analysis. They describe the development of the project's individual processing notebooks and the decisions made during data preparation. The complete workflow automates these procedures through `python reproducibility/run_all.py`, so users do not need to execute each notebook manually.
+
+##### Energy 
+
+1. The Chicago Energy Benchmarking dataset was obtained from the City of Chicago Data Portal and downloaded in CSV format. The original dataset is included in the GitHub repository as `chicago_energy_raw.csv` under `data/raw/`.
+2. The raw dataset was imported using Pandas and explored to examine its structure, variables, missing values, and energy-use measurements.
+3. Records were filtered to retain the 2019–2023 reporting period to maintain consistency with the other datasets used in the project.
+4. Relevant building energy benchmarking variables, including community area information and Site Energy Use Intensity (EUI), were retained for analysis.
+5. Community area names were standardized to ensure consistent geographic identification and matching with the other datasets.
+6. Site EUI values were converted to numeric format, and records with missing or unusable values needed for the analysis were excluded.
+7. The remaining building records were grouped by community area to calculate average Site EUI.
+8. The cleaned and aggregated dataset was exported as `chicago_energy.csv` in `data/processed/`. This dataset was subsequently used for geographic integration and analysis.
+
+##### Community 
+1. The 2023 ACS 5-Year B17001 table was obtained from [data.census.gov](https://data.census.gov/table/ACSDT5Y2023.B17001).
+2. The 2023 ACS 5-Year Estimates Detailed Tables were selected for Cook County, Illinois, including the census tract-level records used in the project.
+3. The dataset was downloaded as a ZIP file containing the data CSV, column metadata, and table notes.
+4. The extracted `ACSDT5Y2023.B17001-Data.csv` file was placed in `data/raw/acs_2023/`. The original ZIP file, containing the raw data and metadata, is also included in the GitHub repository under the name `ACS data file.
+5. The `acs_cleaning.ipynb` notebook was developed to clean the ACS poverty estimates and generate poverty_tracts_clean.csv and poverty_missing_values.csv in `data/processed/acs_2023/`.
+6. For geographic integration, the project retrieves 2024 Illinois census tract boundaries, filters for Cook County (`COUNTYFP == "031"`), joins the ACS data using GEOID, and assigns census tracts to Chicago community areas using representative points.
+
+##### Crime 
+
+1. The City of Chicago's *Crimes by Date* dataset was obtained from the [City of Chicago Data Portal](https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data).
+2. The dataset was exported using the website's export function and downloaded in CSV format. The original dataset contains crime records from 2001 to the present.
+3. For this project, the analysis was restricted to records from 2019 through 2023 to maintain a consistent reporting period across datasets.
+4. The `crime_cleaning.ipynb` notebook was developed to process the crime records. Dates were converted to datetime format, and year information was extracted for filtering and aggregation.
+5. Relevant crime and geographic variables were retained, and missing values and crime distributions were examined during the cleaning process.
+6. Records assigned to Community Area 0 were excluded because these records did not have a known geographic location. This removed 1,515 records from the analysis.
+7. Crime counts were aggregated by Community Area and year for subsequent analysis.
+8. The cleaned crime dataset was exported as `crime_cleaned.csv` and uploaded to [Box](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) because of its file size.
+
+##### Integration and Analysis
+
+1. Community Area Boundaries: Chicago's community area boundaries were obtained from the [City of Chicago Data Portal](https://data.cityofchicago.org/resource/igwz-8jzy.geojson) in GeoJSON format. The data was loaded using GeoPandas, column names were converted to lowercase, and community area names were standardized by converting them to uppercase and removing unnecessary spaces. These boundaries served as the geographic foundation for integrating the three datasets.
+
+2. Crime Data Integration and Density Mapping:
+   - The cleaned crime dataset, `crime_cleaned.csv`, was imported using Pandas.
+   - Community area identifiers were converted to numeric values, and records outside the valid range of 1–77 were excluded.
+   - Crime records were grouped by community area to calculate total crime counts.
+   - The aggregated crime data was merged with the community area boundaries using community area identification numbers.
+   - The geographic data was converted to the projected coordinate reference system EPSG:26916 to calculate community area sizes in square kilometers.
+   - Crime density was calculated by dividing total reported crimes by geographic area.
+   - A choropleth map displaying crime density across Chicago community areas was generated using GeoPandas and Matplotlib.
+
+3. Energy Data Integration and Mapping:
+   - The cleaned energy dataset, `chicago_energy.csv`, was imported using Pandas.
+   - Community area names were standardized to ensure consistent matching with the geographic boundary dataset.
+   - Site Energy Use Intensity (EUI) values were converted to numeric format, and records with missing community area names or EUI values were excluded.
+   - The remaining records were grouped by community area to calculate average Site EUI.
+   - The aggregated energy dataset was merged with community area boundaries using standardized community area names.
+   - A choropleth map displaying average Site EUI across Chicago community areas was generated.
+
+4. ACS Poverty Data Integration and Mapping:
+   - The cleaned ACS poverty dataset, `poverty_tracts_clean.csv`, was imported using Pandas.
+   - Census tract boundaries were obtained from the 2024 TIGER/Line dataset: [2024 Illinois Census Tracts](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_17_tract.zip).
+   - Census tract boundaries were filtered for Cook County using `COUNTYFP == "031"` and merged with ACS poverty data using the `GEOID` identifier.
+   - Both geographic datasets were converted to EPSG:3435.
+   - Representative points were generated for each census tract, and a spatial join was performed to assign census tracts to Chicago community areas.
+   - Population counts were aggregated by community area. Poverty rates were calculated by dividing the population below poverty by the population evaluated for poverty status and multiplying by 100.
+   - A choropleth map displaying poverty rates across Chicago community areas was generated.
+
+5. Dataset Integration:
+   - The three aggregated datasets—energy use, crime density, and poverty rates—were combined using exact left joins based on standardized community area names.
+   - One-to-one validation was applied during the joins to prevent duplicate records.
+   - The resulting integrated dataset contained 77 Chicago community areas and 10 attributes.
+   - Missing values and the dimensions of the final dataset were examined following integration.
+   - The integrated dataset was exported as `combined_community_area.csv` in `data/processed/`.
+
+6. Correlation and Regression Analysis:
+   - A correlation matrix was calculated using Pandas and visualized using Seaborn to examine relationships among average Site EUI, crime density, and poverty rate.
+   - Scatter plots with linear regression lines were generated for each pair of variables.
+   - An additional scatter plot displayed poverty rate, crime density, and average EUI simultaneously.
+   - SciPy was used to calculate Pearson correlation coefficients, p-values, regression slopes, R-squared values, and 95% confidence intervals to evaluate relationships between the variables.
+   - Regression results were exported as `regression_summary.csv` in `results/tables/`.
+   - The resulting maps and figures were saved in `results/maps/` and `results/figures/`, respectively.
 
 ### References
 
 U.S. Census Bureau. (2024). 2023 American Community Survey 5-year estimates, Detailed Table B17001: Poverty status in the past 12 months by sex by age. https://data.census.gov/table/ACSDT5Y2023.B17001 
+
 U.S. Census Bureau. (2024). American Community Survey multiyear accuracy of the data (2019–2023). https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/MultiyearACSAccuracyofData2023.pdf 
-City of Chicago. (n.d.). Crimes by date. Chicago Data Portal. https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data
+City of Chicago. (n.d.). 
+
+Crimes by date. Chicago Data Portal. https://data.cityofchicago.org/Public-Safety/Crimes-by-date/ata4-bx2a/about_data
 
 ### Supporting Metadata and Documentation
