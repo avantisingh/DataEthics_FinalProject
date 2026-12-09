@@ -7,6 +7,7 @@ PYTHON = sys.executable
 
 STEPS = [
     ("Check raw data", "scripts/acquire_data.py"),
+    ("Verify raw data integrity", "scripts/verify_checksums.py"),
     ("Process energy data", "scripts/run_energy.py"),
     ("Process ACS data", "scripts/run_acs.py"),
     ("Process crime data", "scripts/run_crime.py"),
@@ -15,6 +16,10 @@ STEPS = [
 
 for desc, script in STEPS:
     print(f"\n {desc} ")
-    subprocess.run([PYTHON, str(ROOT / script)], cwd = ROOT, check = True)
+    subprocess.run(
+        [PYTHON, str(ROOT / script)],
+        cwd=ROOT,
+        check=True
+    )
 
 print("\nWorkflow completed")
