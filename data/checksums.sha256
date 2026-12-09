@@ -1,0 +1,4 @@
+f2447a12e803a9308d7a746a98f958ce9d43b858fe6164225300fc426e521b88  data/raw/chicago_energy_raw.csv
+4f70b24aa31d54591084230f7c74e0a7c63a9965361f26b4cb7faa31b48cda60  data/raw/acs_2023/ACSDT5Y2023.B17001-Data.csv
+b6bd1e45cae51f60814fb72781c91edf4f62d2a06916685abf0baa90dcbbbff7  data/raw/crime.csv
+c4b9c42adc19baca0a9c6ee3e84b302d40073d3ad99ee3d8b101d5d8217b0d16  data/boundaries/community_area.geojson
