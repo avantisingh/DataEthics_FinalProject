@@ -21,7 +21,7 @@ Overall, the analysis identified a weak positive relationship between poverty ra
 
 ##### Energy
 
-The Chicago Energy Benchmarking dataset was obtained from the City of Chicago Data Portal. {LINK} It is maintained by the City of Chicago Sustainability Program and contains publicly available energy benchmarking information for properties covered by Chicago's Building Energy Use Benchmarking Ordinance.
+The Chicago Energy Benchmarking dataset was obtained from the City of Chicago Data Portal. It is maintained by the City of Chicago Sustainability Program and contains publicly available energy benchmarking information for properties covered by Chicago's Building Energy Use Benchmarking Ordinance.
 
 The dataset provides information about the energy performance of properties throughout Chicago. It includes energy consumption measurements, property characteristics, and greenhouse gas emissions information. For this project, Site Energy Use Intensity (Site EUI) was selected as the primary energy metric. Site EUI measures the amount of energy consumed by a property relative to its floor area and is reported in thousands of British thermal units per square foot (kBtu/sq ft). This measurement allows energy consumption to be compared across properties of different sizes.
 
