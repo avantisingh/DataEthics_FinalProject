@@ -325,3 +325,4 @@ U.S. Census Bureau. (2024). *American Community Survey multiyear accuracy of the
 - `requirements.txt`: Python dependencies and package versions required to run the project.
 - `dcat_final.json`: Dataset metadata describing the project's data resources.
 - `reproducibility/`: Scripts for acquiring data and executing the analysis workflow.
+- `Chicago_Combined_Data_Dictionary.xlsx`: Data dictionary documenting the variables in the final integrated dataset, including their descriptions, data types, units, and sources.
