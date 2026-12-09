@@ -89,7 +89,13 @@ The data quality of the crime dataset will be analyzed on the basis of accuracy,
 
 After integrating the energy benchmarking, crime, and ACS datasets, the resulting dataset was evaluated for accuracy, completeness, timeliness, and consistency.
 
-{ADD}
+Accuracy: The integration process combined measurements from three different sources, each with its own geographic structure and reporting methods. Energy records were aggregated by community area, crime incidents were assigned to community areas, and ACS poverty estimates were spatially associated with community areas using census tract boundaries. These transformations allowed the datasets to be compared using a shared geographic unit. However, the accuracy of the final measures depends on the quality of the original records and the geographic assignment process. In particular, spatial aggregation may introduce some uncertainty when census tracts and community area boundaries do not align exactly.
+
+Completeness: The final integrated dataset contains 77 observations, representing all 77 Chicago community areas. However, the presence of a row for every community area does not mean every variable has a valid value. Some ACS poverty estimates could not be calculated for census tracts with a poverty-status universe of zero. These values were retained as missing rather than incorrectly interpreted as zero poverty. Consequently, missing values in the integrated dataset should be considered when interpreting comparisons and statistical results.
+
+Consistency: Integration improved consistency by organizing all three datasets around Chicago's 77 community areas. The final dataset uses a common geographic unit and clearly defined measures, including average Site Energy Use Intensity, crime count, crime density, poverty population, poverty universe, and poverty rate. However, the original datasets measure different concepts and use different units. For example, energy use is measured in kBtu per square foot, crime density is based on reported incidents per geographic area, and poverty rate is expressed as a percentage. These differences must be considered when comparing variables or interpreting statistical relationships.
+
+Overall, the integration produced a consistent community-area-level dataset suitable for geographic visualization and exploratory statistical analysis. Limitations should be considered when interpreting the project's maps, correlations, and regression results.
 
 ### Data Cleaning
 
