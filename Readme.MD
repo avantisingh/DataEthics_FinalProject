@@ -15,7 +15,7 @@ The final integrated dataset contains 77 observations, one for each Chicago comm
 
 Overall, the analysis identified a weak positive relationship between poverty rate and crime density. The relationships between poverty and energy use, and between energy use and crime density, were not statistically significant. These results indicate that the three measures do not necessarily vary together across Chicago community areas; patterns in one measure should not be assumed to predict patterns in another. The findings describe associations in the analyzed data and do not establish that one neighborhood characteristic causes another. The project demonstrates the value of integrating public datasets with original geographic units into a shared framework. It also illustrates how maps and statistical analysis can be used together to explore neighborhood-level patterns and provide a starting point for further investigation of urban conditions across Chicago.
 
-### Data Profile
+### Data Profile 
 
 #### Dataset Overviews
 
