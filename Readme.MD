@@ -85,6 +85,12 @@ Consistency: B17001 relies on pre-defined poverty measures, and identifiers of g
 
 The data quality of the crime dataset will be analyzed on the basis of accuracy, completeness, timeliness, and consistency. Accuracy can be divided into syntactic and semantic accuracy. This dataset has syntactic accuracy, as grammar, code syntax, and sentence structure look good. However, semantic accuracy needs to be taken into account when looking at this dataset. The Chicago Police Department collects and maintains the data. However, errors in crime classifications, incident dates, and geographic information may exist, and records may be revised following further investigation. Additionally, Community Area 0 does not exist in Chicago, but within the timeframe of 2019-2023, 1414 total crimes have been associated with that area. In terms of completeness, the crime dataset only has reported crimes, but reported crimes do not necessarily present all criminal activity in a neighborhood. Additionally, the data also has 136 missing Community Areas and 23312 missing longitudes and latitudes. Next, in relation to timeliness, the underlying crime dataset is updated daily. The downloaded CSV represents a snapshot of the data at the time of acquisition and may not reflect subsequent updates. However, this does not largely affect our research as we have chosen a specific timeframe of 2019 to 2023. Lastly, data consistency will be examined. The dataset follows a structured format with standardized variable names and crime classifications. However, changes in classification and reporting practices over time may introduce inconsistencies. Date formats, missing values, duplicate records, and crime categories will be examined during data cleaning.
 
+#### Post-Integration Data Quality Assessment
+
+After integrating the energy benchmarking, crime, and ACS datasets, the resulting dataset was evaluated for accuracy, completeness, timeliness, and consistency.
+
+{ADD}
+
 ### Data Cleaning
 
 #### Energy
