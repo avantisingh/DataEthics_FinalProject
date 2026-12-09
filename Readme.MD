@@ -110,6 +110,28 @@ Starting with the crime density map, it can be observed that the highest concent
 Based on the correlation table, the correlation coefficient between average EUI and poverty rate is 0.06, indicating almost no linear correlation between the average energy intensity of reporting buildings and the percentage of individuals living below the poverty line within each community area. This is further supported by the regression plot between poverty rate and average EUI, where the regression line is nearly horizontal and the data points are widely distributed. Similarly, the correlation coefficient between crime density and average EUI is -0.09, indicating a very weak negative correlation. Although the regression line has a slight downward slope, the correlation coefficient is close to zero, suggesting that average energy intensity has little linear association with crime density.
 Finally, the correlation coefficient between crime density and poverty rate is 0.28, which represents a weak positive correlation and is the strongest relationship observed among the three variables. This suggests that community areas with higher poverty rates tend to have higher crime densities. However, this relationship is not consistent across all community areas. This can also be observed in the regression plot between poverty rate and crime density, where the regression line has a positive slope, but several community areas with relatively low poverty rates have some of the highest crime densities. Similarly, some community areas with poverty rates exceeding 50% have relatively low crime densities. These differences indicate that poverty alone cannot explain the distribution of crime across Chicago and that other socioeconomic and geographic factors may need to be considered.
 
+### Visualizations
+
+The following maps illustrate the geographic distribution of energy consumption, reported crime density, and poverty across Chicago's 77 community areas.
+
+**Figure 1. Crime Density Across Chicago Community Areas**
+
+![Crime density across Chicago's 77 community areas](results/maps/crime_density.png)
+
+*This map displays reported crime density across Chicago community areas, allowing comparisons of crime incidents relative to geographic area.*
+
+**Figure 2. Energy Consumption Across Chicago Community Areas**
+
+![Average energy use intensity across Chicago community areas](results/maps/energy_use.png)
+
+*This map displays average Site Energy Use Intensity (Site EUI) across Chicago community areas.*
+
+**Figure 3. Poverty Rates Across Chicago Community Areas**
+
+![Poverty rates across Chicago community areas](results/maps/poverty_rate.png)
+
+*This map displays poverty rates across Chicago community areas using American Community Survey estimates.*
+
 
 ### Future Work
 Based on the results obtained from this project, no strong correlation was observed between poverty rates, crime density, and energy intensity across the different community areas in Chicago. As surprising as these results were, a question for future research would be whether similar relationships exist in other cities or if the results differ depending on the geographic location. Expanding this analysis to other major cities within the United States, such as New York, Los Angeles, and Houston, could help determine whether the results obtained are specific to Chicago or whether similar patterns exist across the country. This analysis could also be expanded internationally to determine how differences in economic conditions, infrastructure, government policies, and geographic locations affect the relationships between these three variables. Additionally, it would be interesting to specifically analyze cities with some of the highest crime rates, poverty rates, and energy consumption levels to determine whether stronger correlations exist in areas where these variables are more prominent.
