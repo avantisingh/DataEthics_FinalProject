@@ -143,17 +143,17 @@ Python is required to run the workflow. The project's dependencies are provided 
 
 `pip install -r requirements.txt`
 
-The workflow uses Python libaries including pands, Numpy, GeoPandas, Matplotlib, Seaborn, and Jupyter nbconvert.
+The workflow uses Python libraries including pandas, Numpy, GeoPandas, Matplotlib, Seaborn, and Jupyter nbconvert.
 
 3. Obtain the Required Datasets
 
 Before running the workflow, ensure that the required input datasets are available in their corresponding directories:
 * Chicago Energy Benchmarking: Place `chicago_energy_raw.csv` in data/raw/.
-* ACS 2023: Place `ACSDT5Y2023.B17001-Data.csv` in `data/raw/acs_2023/.
-* Community Area Boundaries: Place `community_area.geojson` in data/boundaries/.
+* ACS 2023: Place `ACSDT5Y2023.B17001-Data.csv` in `data/raw/acs_2023/`.
+* Community Area Boundaries: Place `community_area.geojson` in data/boundaries/`.
 * Chicago Crime Data: Download `crime.csv using the Box link provided in this repository. Place the downloaded file in data/raw/.
 
-Both raw and clean crime datasets are large and therefore linked separately though Box rather than stored directly in GitHub repository.
+Both raw and cleaned crime datasets are large and therefore linked separately though Box rather than stored directly in GitHub repository.
 
 4. Run the Full Workflow
 
@@ -204,7 +204,7 @@ The following sections document how the individual datasets were originally obta
 1. The 2023 ACS 5-Year B17001 table was obtained from [data.census.gov](https://data.census.gov/table/ACSDT5Y2023.B17001).
 2. The 2023 ACS 5-Year Estimates Detailed Tables were selected for Cook County, Illinois, including the census tract-level records used in the project.
 3. The dataset was downloaded as a ZIP file containing the data CSV, column metadata, and table notes.
-4. The extracted `ACSDT5Y2023.B17001-Data.csv` file was placed in `data/raw/acs_2023/`. The original ZIP file, containing the raw data and metadata, is also included in the GitHub repository under the name `ACS data file.
+4. The extracted `ACSDT5Y2023.B17001-Data.csv` file was placed in `data/raw/acs_2023/`. The original ZIP file, containing the raw data and metadata, is also included in the GitHub repository under the name `ACS data file`.
 5. The `acs_cleaning.ipynb` notebook was developed to clean the ACS poverty estimates and generate poverty_tracts_clean.csv and poverty_missing_values.csv in `data/processed/acs_2023/`.
 6. For geographic integration, the project retrieves 2024 Illinois census tract boundaries, filters for Cook County (`COUNTYFP == "031"`), joins the ACS data using GEOID, and assigns census tracts to Chicago community areas using representative points.
 
