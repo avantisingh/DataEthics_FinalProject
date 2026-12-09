@@ -213,7 +213,7 @@ The following sections document how the individual datasets were originally obta
 3. For this project, the analysis was restricted to records from 2019 through 2023 to maintain a consistent reporting period across datasets.
 4. The `crime_cleaning.ipynb` notebook was developed to process the crime records. Dates were converted to datetime format, and year information was extracted for filtering and aggregation.
 5. Relevant crime and geographic variables were retained, and missing values and crime distributions were examined during the cleaning process.
-6. Records assigned to Community Area 0 were excluded because these records did not have a known geographic location. This removed 1,515 records from the analysis.
+6. Records assigned to Community Area 0 were excluded because these records did not have a known geographic location. This removed 1,414 records from the analysis.
 7. Crime counts were aggregated by Community Area and year for subsequent analysis.
 8. The cleaned crime dataset was exported as `crime_cleaned.csv` and uploaded to [Box](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) because of its file size.
 
