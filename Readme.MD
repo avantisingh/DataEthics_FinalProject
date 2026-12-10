@@ -182,7 +182,9 @@ This project uses a Python-based workflow to automate data validation, cleaning,
 
 1. Download the Repository
 
-Clone or download the project repository from GitHub. Open a terminal in the main project directory.
+### Download the Repository
+
+Download the Source code (.tar.gz) archive from the project's [tagged GitHub release](https://github.com/avantisingh/DataEthics_FinalProject/releases/tag/final-project) or clone the [main project repository](https://github.com/avantisingh/DataEthics_FinalProject/tree/main). Open a terminal in the extracted or cloned project directory, which contains the `README.md`, `requirements.txt`, `data`, `notebooks`, `reproducibility`, and `results` folders.
 
 2. Set up Python Environment
 
@@ -195,12 +197,12 @@ The workflow uses Python libraries including pandas, NumPy, GeoPandas, Matplotli
 3. Obtain the Required Datasets
 
 Before running the workflow, ensure that the required input datasets are available in their corresponding directories:
-* Chicago Energy Benchmarking: Place `chicago_energy_raw.csv` in data/raw/.
-* ACS 2023: Place `ACSDT5Y2023.B17001-Data.csv` in `data/raw/acs_2023/`.
+* Chicago Energy Benchmarking: The raw `chicago_energy_raw.csv` file is included in `data/raw/` in the project repository.
+* ACS 2023: The raw `ACSDT5Y2023.B17001-Data.csv` file is included in `data/raw/acs_2023/`.
 * Community Area Boundaries: Download the [Chicago Community Areas GeoJSON](https://services.arcgis.com/F7DSX1DSNSiWmOqh/ArcGIS/rest/services/Chicago_Community_Areas/FeatureServer/71/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson) and save it as `community_area.geojson` in `data/boundaries/`.
 * Chicago Crime Data: Download the raw [`crime.csv`](https://uofi.app.box.com/s/rtl85w6ni3hawo65pkbn0sh2t8czjk24) file from Box and place it in `data/raw/`. The cleaned [`crime_cleaned.csv`](https://uofi.box.com/s/6no6qfxb6atb41jddh5iga23jkmii35s) file is also available on Box, but it is generated automatically when the workflow runs successfully and is not required as an input.
 
-**Data Integrity Verification:** The project uses SHA-256 checksums to verify the integrity of the required raw input datasets. The expected checksums are stored in data/checksums.sha256. During workflow execution, reproducibility/scripts/verify_checksums.py calculates the checksums of the local input files and compares them against the saved values. All required datasets must be downloaded and placed in their documented directories before verification can run. The checksum manifest contains file hashes only, not the datasets themselves.
+**Data Integrity Verification:** The project uses SHA-256 checksums to verify the integrity of the required raw input datasets. The expected checksums are stored in `data/checksums.sha256`. During workflow execution, `reproducibility/scripts/verify_checksums.py` calculates the checksums of the local input files and compares them against the saved values. All required datasets must be downloaded and placed in their documented directories before verification can run. The checksum manifest contains file hashes only, not the datasets themselves.
 
 4. Run the Full Workflow
 
