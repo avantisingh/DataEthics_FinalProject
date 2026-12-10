@@ -163,7 +163,7 @@ Finally, future work could focus on analyzing changes in these variables over ti
 
 #### Energy
 
-Working with the Chicago Energy Benchmarking dataset presented several challenges related to missing data, reporting consistency, and data preparation. One of the primary challenges was handling incomplete Site EUI values. Missingness was strongly associated with reporting status, as records labeled “Not Submitted” or “Exempt” generally lacked energy-use information. We therefore had to evaluate reporting statuses and remove records with usable Site EUI values to ensure that the remaining data could support meaningful analysis.
+Working with the Chicago Energy Benchmarking dataset presented several challenges related to missing data, reporting consistency, and data preparation. One of the primary challenges was handling incomplete Site EUI values. Missingness was strongly associated with reporting status, as records labeled “Not Submitted” or “Exempt” generally lacked energy-use information. We therefore had to evaluate reporting statuses and remove records without usable Site EUI values to ensure that the remaining data could support meaningful analysis.
 
 Another challenge involved converting Site EUI from its original text format into a numeric format. Although most values were converted successfully, some entries could not be interpreted as numeric values and had to be excluded. There were also inconsistencies in community-area information, which required attention when preparing the energy data for integration with the other datasets. These challenges showcased the importance of assessing data completeness and consistency before aggregating energy consumption at the community-area level.
 
