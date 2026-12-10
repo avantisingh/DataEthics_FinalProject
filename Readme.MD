@@ -53,7 +53,7 @@ The crime, energy consumption, and poverty datasets were combined to analyze the
 
 #### Data Sources and Usage Terms
 
-The original code and documentation developed for this project are licensed under the MIT License. This license applies only to the project's original materials and does not extend to third-party datasets.
+The original code and documentation developed for this project are licensed under the [MIT License](https://github.com/avantisingh/DataEthics_FinalProject/blob/main/LICENSE). This license applies only to the project's original materials and does not extend to third-party datasets.
 
 The Chicago Energy Benchmarking, Crimes – 2001 to Present, Chicago community area boundaries, and American Community Survey datasets remain subject to their respective source terms and usage policies. Please refer to the original data sources listed in the References section for additional information.
 
@@ -239,7 +239,7 @@ The following sections document how the individual datasets were originally obta
 
 ##### Energy 
 
-1. The Chicago Energy Benchmarking dataset was obtained from the City of Chicago Data Portal and downloaded in CSV format. The original dataset is included in the GitHub repository as `chicago_energy_raw.csv` under `data/raw/`.
+1. The Chicago Energy Benchmarking dataset was obtained from the [City of Chicago Data Portal](https://data.cityofchicago.org/Environment-Sustainable-Development/Chicago-Energy-Benchmarking/xq83-jr8c) and downloaded in CSV format. The original dataset is included in the GitHub repository as `chicago_energy_raw.csv` under `data/raw/`.
 2. The raw dataset was imported using Pandas and explored to examine its structure, variables, missing values, and energy-use measurements.
 3. Records were filtered to retain the 2019–2023 reporting period to maintain consistency with the other datasets used in the project.
 4. Relevant building energy benchmarking variables, including community area information and Site Energy Use Intensity (EUI), were retained for analysis.
